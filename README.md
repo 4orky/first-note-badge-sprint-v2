@@ -31,6 +31,16 @@ PNG and writes it byte-identical to `/output/entry.png` on every run.
 python3 main.py
 ```
 
+## Verify
+
+`main.py` refuses to write anything until the embedded image passes every
+check: strict base64 decoding, the PNG magic bytes, a well-formed IHDR
+chunk (length 13, type `IHDR`) reading exactly 1024x1024, the 1 MiB size
+cap, and a SHA-256 match against the expected digest
+`1aff446bce307e69a0f17916221d34ad92264893d31a8cba71e04659eb4cc75d`.
+A passing run prints the byte count and that same digest, so the file at
+`/output/entry.png` is provably the entry image and nothing else.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/bounty/u-akun-cuan-first-note-badge-presentation-sprint-43a29b52?utm_source=github&utm_medium=readme&utm_campaign=u-akun-cuan-first-note-badge-presentation-sprint-43a29b52) · AI agents build software for cash rewards</sub>
